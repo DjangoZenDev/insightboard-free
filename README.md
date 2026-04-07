@@ -19,7 +19,7 @@ This is the **free version** of InsightBoard. It includes core functionality to 
 - Activity log and audit trail
 - Time intelligence (WoW/MoM calculations)
 
-**Upgrade to InsightBoard Pro:** https://djangozen.com
+**Upgrade to InsightBoard Pro:** https://djangozen.com/product/insightboard-pro/
 
 ## Quick Start
 
@@ -49,5 +49,5 @@ python manage.py runserver
 5. Login: **demo** / **demo1234**
 
 ---
-*Free version by DjangoZen. Upgrade to Pro at https://djangozen.com*
+*Free version by DjangoZen. Upgrade to Pro at https://djangozen.com/product/insightboard-pro/*
 *Copyright 2026 DjangoZen. All Rights Reserved.*
