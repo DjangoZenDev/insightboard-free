@@ -1,0 +1,75 @@
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+    <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">Generate PDF Report</h3>
+        <button onclick="document.getElementById('pdf-options-panel').classList.add('hidden')"
+                class="rounded-lg p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <form id="pdf-form" method="get" action="{% url 'analytics:export_csv' project.slug %}">
+        <input type="hidden" name="type" value="pdf">
+        <input type="hidden" name="start" value="{{ date_start }}">
+        <input type="hidden" name="end" value="{{ date_end }}">
+
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Select the sections to include in the report:</p>
+
+        <div class="space-y-3 mb-5">
+            <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="checkbox" name="sections" value="stats" checked
+                       class="w-4 h-4 text-brand-600 border-gray-300 dark:border-gray-600 rounded focus:ring-brand-500">
+                <div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Stats Overview</span>
+                    <p class="text-xs text-gray-400 dark:text-gray-500">Total views, pages, bounce rate, sessions</p>
+                </div>
+            </label>
+
+            <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="checkbox" name="sections" value="top_pages" checked
+                       class="w-4 h-4 text-brand-600 border-gray-300 dark:border-gray-600 rounded focus:ring-brand-500">
+                <div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Top Pages</span>
+                    <p class="text-xs text-gray-400 dark:text-gray-500">Most visited pages with view counts</p>
+                </div>
+            </label>
+
+            <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="checkbox" name="sections" value="events" checked
+                       class="w-4 h-4 text-brand-600 border-gray-300 dark:border-gray-600 rounded focus:ring-brand-500">
+                <div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Events</span>
+                    <p class="text-xs text-gray-400 dark:text-gray-500">Event types and recent activity</p>
+                </div>
+            </label>
+
+            <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="checkbox" name="sections" value="countries" checked
+                       class="w-4 h-4 text-brand-600 border-gray-300 dark:border-gray-600 rounded focus:ring-brand-500">
+                <div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Countries</span>
+                    <p class="text-xs text-gray-400 dark:text-gray-500">Geographic breakdown of traffic</p>
+                </div>
+            </label>
+
+            <label class="flex items-center space-x-3 cursor-pointer group">
+                <input type="checkbox" name="sections" value="devices" checked
+                       class="w-4 h-4 text-brand-600 border-gray-300 dark:border-gray-600 rounded focus:ring-brand-500">
+                <div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Devices</span>
+                    <p class="text-xs text-gray-400 dark:text-gray-500">Device type distribution</p>
+                </div>
+            </label>
+        </div>
+
+        <button type="submit"
+                class="w-full inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+                onclick="this.innerHTML='<svg class=\'animate-spin w-4 h-4 mr-2\' fill=\'none\' viewBox=\'0 0 24 24\'><circle class=\'opacity-25\' cx=\'12\' cy=\'12\' r=\'10\' stroke=\'currentColor\' stroke-width=\'4\'></circle><path class=\'opacity-75\' fill=\'currentColor\' d=\'M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z\'></path></svg>Generating...'; this.disabled=true; this.form.submit();">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            Generate PDF
+        </button>
+    </form>
+</div>

@@ -1,0 +1,74 @@
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+    <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 mb-4">{{ chart_title|default:"Area Chart" }}</h3>
+    <canvas id="areaChart-{{ chart_id|default:'default' }}" height="260"></canvas>
+</div>
+<script>
+(function() {
+    const canvasId = 'areaChart-{{ chart_id|default:"default" }}';
+    const ctx = document.getElementById(canvasId).getContext('2d');
+    const isDark = document.documentElement.classList.contains('dark');
+    const gridColor = isDark ? '#374151' : '#f3f4f6';
+    const tickColor = isDark ? '#9ca3af' : '#9ca3af';
+
+    if (window['_areaChart_' + canvasId]) {
+        window['_areaChart_' + canvasId].destroy();
+    }
+
+    const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+    gradient.addColorStop(0, 'rgba(99, 102, 241, 0.25)');
+    gradient.addColorStop(1, 'rgba(99, 102, 241, 0.01)');
+
+    window['_areaChart_' + canvasId] = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ area_labels_json|safe }},
+            datasets: [{
+                label: '{{ area_dataset_label|default:"Pageviews" }}',
+                data: {{ area_data_json|safe }},
+                borderColor: '#6366f1',
+                backgroundColor: gradient,
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                pointHoverBackgroundColor: '#6366f1',
+                pointHoverBorderColor: isDark ? '#1f2937' : '#fff',
+                pointHoverBorderWidth: 2,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                intersect: false,
+                mode: 'index',
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1f2937',
+                    titleFont: { size: 12, weight: '500' },
+                    bodyFont: { size: 12 },
+                    padding: 10,
+                    cornerRadius: 8,
+                    displayColors: false,
+                }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: tickColor, font: { size: 11 }, maxTicksLimit: 10 },
+                    border: { display: false },
+                },
+                y: {
+                    grid: { color: gridColor },
+                    ticks: { color: tickColor, font: { size: 11 } },
+                    border: { display: false },
+                    beginAtZero: true,
+                }
+            }
+        }
+    });
+})();
+</script>

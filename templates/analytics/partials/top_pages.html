@@ -1,0 +1,39 @@
+<div class="overflow-hidden">
+    <table class="w-full">
+        <thead>
+            <tr class="text-left">
+                <th class="pb-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Page</th>
+                <th class="pb-3 text-xs font-medium text-gray-500 uppercase tracking-wider text-right w-20">
+                    <button hx-get="{% url 'analytics:top_pages' project.slug %}?start={{ date_start }}&end={{ date_end }}&sort=-count"
+                            hx-target="#top-pages"
+                            hx-swap="innerHTML"
+                            class="hover:text-brand-600 transition-colors">
+                        Views
+                    </button>
+                </th>
+                <th class="pb-3 text-xs font-medium text-gray-500 uppercase tracking-wider text-right w-16">%</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for page in pages %}
+            <tr class="group">
+                <td class="py-2.5">
+                    <div class="flex items-center">
+                        <span class="text-sm text-gray-700 truncate max-w-xs group-hover:text-brand-600 transition-colors">{{ page.url }}</span>
+                    </div>
+                </td>
+                <td class="py-2.5 text-right">
+                    <span class="text-sm font-medium text-gray-900">{{ page.count }}</span>
+                </td>
+                <td class="py-2.5 text-right">
+                    <span class="text-sm text-gray-500">{{ page.percentage }}%</span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="py-8 text-center text-sm text-gray-400">No pageview data available</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

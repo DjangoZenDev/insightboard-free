@@ -1,0 +1,46 @@
+{% comment %}
+Upgrade card partial for InsightBoard Free.
+Usage: {% include "analytics/partials/_upgrade_card.html" with title="Feature Name" description="Description of what Pro unlocks." %}
+{% endcomment %}
+
+<div class="relative overflow-hidden rounded-2xl border border-indigo-100 dark:border-indigo-900/50 bg-gradient-to-br from-indigo-50 via-white to-blue-50 dark:from-indigo-950/40 dark:via-gray-800 dark:to-blue-950/30 p-8 text-center">
+    <!-- Decorative background circles -->
+    <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-100/40 dark:bg-indigo-900/20 rounded-full blur-2xl"></div>
+    <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-blue-100/40 dark:bg-blue-900/20 rounded-full blur-2xl"></div>
+
+    <div class="relative">
+        <!-- Lock icon -->
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 shadow-lg shadow-indigo-200 dark:shadow-indigo-900/40 mb-5">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+        </div>
+
+        <!-- Title -->
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+            {{ title|default:"Pro Feature" }}
+        </h3>
+
+        <!-- Description -->
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto leading-relaxed">
+            {{ description|default:"This feature is available in InsightBoard Pro. Upgrade to unlock advanced analytics, drilldowns, PDF reports, and more." }}
+        </p>
+
+        <!-- CTA Button -->
+        <a href="https://djangozen.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 rounded-xl shadow-md shadow-indigo-200 dark:shadow-indigo-900/30 transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+            Upgrade to Pro
+        </a>
+
+        <!-- Price hint -->
+        <p class="mt-4 text-xs text-gray-400 dark:text-gray-500">
+            Starting from &euro;39 at
+            <a href="https://djangozen.com" target="_blank" rel="noopener noreferrer" class="text-indigo-500 dark:text-indigo-400 hover:underline">djangozen.com</a>
+        </p>
+    </div>
+</div>

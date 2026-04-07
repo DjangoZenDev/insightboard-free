@@ -1,0 +1,18 @@
+<nav class="flex items-center space-x-1 mb-6 bg-gray-100 dark:bg-gray-800 rounded-lg p-1 w-fit">
+    <a href="{% url 'analytics:dashboard' %}"
+       class="px-4 py-2 text-sm font-medium rounded-md transition-colors {% if request.resolver_match.url_name == 'dashboard' %}bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm{% else %}text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200{% endif %}">
+        Overview
+    </a>
+    <a href="{% url 'analytics:reports' %}"
+       class="px-4 py-2 text-sm font-medium rounded-md transition-colors {% if request.resolver_match.url_name == 'reports' %}bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm{% else %}text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200{% endif %}">
+        Reports
+    </a>
+    <a href="{% url 'analytics:trends' %}"
+       class="px-4 py-2 text-sm font-medium rounded-md transition-colors {% if request.resolver_match.url_name == 'trends' %}bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm{% else %}text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200{% endif %}">
+        Trends
+    </a>
+    <a href="{% url 'analytics:custom_dashboard' %}"
+       class="px-4 py-2 text-sm font-medium rounded-md transition-colors {% if request.resolver_match.url_name == 'custom_dashboard' %}bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm{% else %}text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200{% endif %}">
+        Custom
+    </a>
+</nav>

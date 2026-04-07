@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Events - InsightBoard{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Layout Tabs -->
+    {% include "analytics/partials/_layout_tabs.html" %}
+
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Events</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Event activity across all your projects ({{ date_start }} to {{ date_end }})</p>
+        </div>
+    </div>
+
+    <!-- Event Summary -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Event Types</h2>
+        <div class="space-y-3">
+            {% for event in event_summary %}
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ event.name }}</span>
+                </div>
+                <span class="text-sm text-gray-600 dark:text-gray-300 font-medium">{{ event.count }} events</span>
+            </div>
+            {% empty %}
+            <p class="text-sm text-gray-500 dark:text-gray-400">No events recorded yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Recent Events -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Recent Events</h2>
+            <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full">
+                <span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-1.5 animate-pulse"></span>
+                Live
+            </span>
+        </div>
+        <div class="divide-y divide-gray-100 dark:divide-gray-700"
+             id="events-feed">
+            {% for event in recent_events %}
+            <div class="px-6 py-3 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-4 h-4 text-indigo-500 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <div>
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ event.name }}</span>
+                        <span class="text-xs text-gray-500 dark:text-gray-400 ml-2">{{ event.project.name }}</span>
+                    </div>
+                </div>
+                <span class="text-xs text-gray-400 dark:text-gray-500">{{ event.timestamp|timesince }} ago</span>
+            </div>
+            {% empty %}
+            <div class="px-6 py-12 text-center">
+                <svg class="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <p class="text-sm text-gray-500 dark:text-gray-400">No recent events.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

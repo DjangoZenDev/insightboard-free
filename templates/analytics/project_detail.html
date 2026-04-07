@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.name }} - InsightBoard{% endblock %}
+{% block project_name %}{{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">{{ project.name }}</h1>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Analytics for {{ date_start }} to {{ date_end }}</p>
+        </div>
+        <div class="flex items-center space-x-2">
+            <a href="{% url 'analytics:export_csv' project.slug %}?start={{ date_start }}&end={{ date_end }}&type=pageviews"
+               class="inline-flex items-center px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                CSV
+            </a>
+            <a href="{% url 'analytics:export_csv' project.slug %}?start={{ date_start }}&end={{ date_end }}&type=events"
+               class="inline-flex items-center px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                Events CSV
+            </a>
+            <button onclick="document.getElementById('pdf-options-panel').classList.toggle('hidden')"
+                    class="inline-flex items-center px-3 py-1.5 text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 rounded-lg transition-colors">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                </svg>
+                PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- PDF Options -->
+    <div id="pdf-options-panel" class="hidden">
+        {% include "analytics/partials/_pdf_options.html" %}
+    </div>
+
+    <!-- Stats Cards -->
+    <div id="stats-cards"
+         hx-get="{% url 'analytics:stats_cards' project.slug %}?start={{ date_start }}&end={{ date_end }}"
+         hx-trigger="load"
+         hx-swap="innerHTML">
+        {% include "analytics/partials/_skeleton_card.html" %}
+    </div>
+
+    <!-- Chart Section -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Pageviews Over Time</h2>
+            <div x-data="{ chartType: 'line' }" class="relative">
+                <select x-model="chartType"
+                        @change="htmx.ajax('GET', '{% url 'analytics:pageviews_chart' project.slug %}?start={{ date_start }}&end={{ date_end }}&chart_type=' + chartType, {target: '#chart-container', swap: 'innerHTML'})"
+                        class="text-sm border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-1.5 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                    <option value="line">Line</option>
+                    <option value="bar">Bar</option>
+                    <option value="pie">Pie</option>
+                    <option value="doughnut">Donut</option>
+                    <option value="area">Area</option>
+                    <option value="funnel">Funnel</option>
+                    <option value="heatmap">Heatmap</option>
+                </select>
+            </div>
+        </div>
+        <div id="chart-container"
+             hx-get="{% url 'analytics:pageviews_chart' project.slug %}?start={{ date_start }}&end={{ date_end }}"
+             hx-trigger="load"
+             hx-swap="innerHTML">
+            <div class="flex items-center justify-center h-64">
+                <div class="animate-pulse text-sm text-gray-400 dark:text-gray-500">Loading chart...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Top Pages -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Top Pages</h2>
+            </div>
+            <div id="top-pages"
+                 hx-get="{% url 'analytics:top_pages' project.slug %}?start={{ date_start }}&end={{ date_end }}"
+                 hx-trigger="load"
+                 hx-swap="innerHTML">
+                {% include "analytics/partials/_skeleton_table.html" %}
+            </div>
+        </div>
+
+        <!-- Live Events -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">Recent Events</h2>
+                <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full">
+                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-1.5 animate-pulse"></span>
+                    Live
+                </span>
+            </div>
+            <div id="events-list"
+                 hx-get="{% url 'analytics:events_list' project.slug %}?start={{ date_start }}&end={{ date_end }}"
+                 hx-trigger="load, every 10s"
+                 hx-swap="innerHTML">
+                <div class="flex items-center justify-center h-48">
+                    <div class="animate-pulse text-sm text-gray-400 dark:text-gray-500">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Geographic & Device Breakdown -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Geographic Breakdown -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+            <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100 mb-4">Top Countries</h2>
+            <div class="space-y-3">
+                {% for item in country_breakdown %}
+                <div class="flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-lg px-2 py-1.5 -mx-2 transition-colors"
+                     hx-get="{% url 'analytics:project_detail' project.slug %}?drilldown=geo&country={{ item.country }}&start={{ date_start }}&end={{ date_end }}"
+                     hx-target="#drilldown-panel"
+                     hx-swap="innerHTML">
+                    <span class="text-sm text-gray-700 dark:text-gray-300">{{ item.country|default:"Unknown" }}</span>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-24 bg-gray-100 dark:bg-gray-700 rounded-full h-1.5">
+                            <div class="bg-brand-500 h-1.5 rounded-full" style="width: {% widthratio item.count total_views 100 %}%"></div>
+                        </div>
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100 w-12 text-right">{{ item.count }}</span>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-sm text-gray-400 dark:text-gray-500 text-center py-4">No data available</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Device Breakdown -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+            <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100 mb-4">Devices</h2>
+            <div class="space-y-3">
+                {% for item in device_breakdown %}
+                <div class="flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-lg px-2 py-1.5 -mx-2 transition-colors"
+                     hx-get="{% url 'analytics:project_detail' project.slug %}?drilldown=devices&device={{ item.device_type }}&start={{ date_start }}&end={{ date_end }}"
+                     hx-target="#drilldown-panel"
+                     hx-swap="innerHTML">
+                    <div class="flex items-center space-x-2">
+                        {% if item.device_type == "desktop" %}
+                        <svg class="w-4 h-4 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        {% elif item.device_type == "mobile" %}
+                        <svg class="w-4 h-4 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                        {% else %}
+                        <svg class="w-4 h-4 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                        {% endif %}
+                        <span class="text-sm text-gray-700 dark:text-gray-300 capitalize">{{ item.device_type }}</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-24 bg-gray-100 dark:bg-gray-700 rounded-full h-1.5">
+                            <div class="bg-indigo-500 h-1.5 rounded-full" style="width: {% widthratio item.count total_views 100 %}%"></div>
+                        </div>
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100 w-12 text-right">{{ item.count }}</span>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-sm text-gray-400 dark:text-gray-500 text-center py-4">No data available</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Drilldown Slide-over Panel -->
+    <div id="drilldown-panel"></div>
+</div>
+{% endblock %}

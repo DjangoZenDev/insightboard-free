@@ -1,0 +1,44 @@
+<div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+        <thead class="bg-gray-50 dark:bg-gray-700/50">
+            <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Action</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Detail</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Project</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">IP</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Timestamp</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+            {% for entry in page_obj %}
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                    <span class="inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-full
+                        {% if entry.action == 'create' %}bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400
+                        {% elif entry.action == 'update' %}bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400
+                        {% elif entry.action == 'delete' %}bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400
+                        {% elif entry.action == 'export' %}bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400
+                        {% elif entry.action == 'login' %}bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400
+                        {% else %}bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300{% endif %}">
+                        {{ entry.action|default:"action" }}
+                    </span>
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-700 dark:text-gray-300 max-w-xs truncate">{{ entry.detail|default:"-" }}</td>
+                <td class="px-6 py-4 text-sm text-gray-700 dark:text-gray-300">{{ entry.project.name|default:"-" }}</td>
+                <td class="px-6 py-4 text-sm text-gray-500 dark:text-gray-400 font-mono text-xs">{{ entry.ip_address|default:"-" }}</td>
+                <td class="px-6 py-4 text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap">{{ entry.timestamp|timesince }} ago</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="px-6 py-12 text-center">
+                    <svg class="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">No activity log entries found</p>
+                    <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">Activity will appear here as actions are performed</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

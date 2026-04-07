@@ -1,0 +1,67 @@
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+    <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 mb-4">{{ chart_title|default:"Breakdown" }}</h3>
+    <div class="flex items-center justify-center">
+        <div class="w-full max-w-xs">
+            <canvas id="pieChart-{{ chart_id|default:'default' }}" height="260"></canvas>
+        </div>
+    </div>
+</div>
+<script>
+(function() {
+    const canvasId = 'pieChart-{{ chart_id|default:"default" }}';
+    const ctx = document.getElementById(canvasId).getContext('2d');
+    const isDark = document.documentElement.classList.contains('dark');
+
+    if (window['_pieChart_' + canvasId]) {
+        window['_pieChart_' + canvasId].destroy();
+    }
+
+    const colors = [
+        '#6366f1', '#8b5cf6', '#a78bfa', '#c4b5fd', '#ddd6fe',
+        '#818cf8', '#6ee7b7', '#fbbf24', '#f87171', '#38bdf8'
+    ];
+
+    window['_pieChart_' + canvasId] = new Chart(ctx, {
+        type: '{{ pie_type|default:"pie" }}',
+        data: {
+            labels: {{ pie_labels_json|safe }},
+            datasets: [{
+                data: {{ pie_data_json|safe }},
+                backgroundColor: colors.slice(0, {{ pie_labels_json|safe }}.length),
+                borderColor: isDark ? '#1f2937' : '#ffffff',
+                borderWidth: 2,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: isDark ? '#d1d5db' : '#6b7280',
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        padding: 16,
+                        font: { size: 12 }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: '#1f2937',
+                    titleFont: { size: 12, weight: '500' },
+                    bodyFont: { size: 12 },
+                    padding: 10,
+                    cornerRadius: 8,
+                    callbacks: {
+                        label: function(context) {
+                            var total = context.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                            var pct = Math.round((context.parsed / total) * 100);
+                            return context.label + ': ' + context.parsed + ' (' + pct + '%)';
+                        }
+                    }
+                }
+            }
+        }
+    });
+})();
+</script>

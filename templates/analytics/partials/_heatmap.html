@@ -1,0 +1,78 @@
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+    <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 mb-4">{{ chart_title|default:"Activity Heatmap" }}</h3>
+    <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+            <thead>
+                <tr>
+                    <th class="text-xs font-medium text-gray-500 dark:text-gray-400 text-left pr-2 py-1 w-12"></th>
+                    {% for hour in hours %}
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">{{ hour }}</th>
+                    {% empty %}
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">0</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">1</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">2</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">3</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">4</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">5</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">6</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">7</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">8</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">9</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">10</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">11</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">12</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">13</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">14</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">15</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">16</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">17</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">18</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">19</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">20</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">21</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">22</th>
+                    <th class="text-xs font-medium text-gray-400 dark:text-gray-500 text-center px-0 py-1 w-8">23</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in heatmap_data %}
+                <tr>
+                    <td class="text-xs font-medium text-gray-500 dark:text-gray-400 pr-2 py-0.5">{{ row.day }}</td>
+                    {% for cell in row.hours %}
+                    <td class="px-0 py-0.5">
+                        <div class="w-6 h-6 mx-auto rounded-sm cursor-default transition-colors"
+                             title="{{ row.day }} {{ cell.hour }}:00 - {{ cell.count }} views"
+                             style="background-color: rgba(99, 102, 241, {{ cell.intensity }});">
+                        </div>
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% empty %}
+                {% with days="Mon,Tue,Wed,Thu,Fri,Sat,Sun" %}
+                {% for day_name in days|slugify %}
+                <tr>
+                    <td class="text-xs font-medium text-gray-500 dark:text-gray-400 pr-2 py-0.5">{{ forloop.counter|add:"-1" }}</td>
+                    {% for i in "012345678901234567890123" %}
+                    <td class="px-0 py-0.5">
+                        <div class="w-6 h-6 mx-auto rounded-sm bg-gray-100 dark:bg-gray-700"></div>
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+                {% endwith %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <!-- Legend -->
+    <div class="flex items-center justify-end mt-3 space-x-1">
+        <span class="text-xs text-gray-400 dark:text-gray-500 mr-1">Less</span>
+        <div class="w-4 h-4 rounded-sm" style="background-color: rgba(99, 102, 241, 0.05);"></div>
+        <div class="w-4 h-4 rounded-sm" style="background-color: rgba(99, 102, 241, 0.2);"></div>
+        <div class="w-4 h-4 rounded-sm" style="background-color: rgba(99, 102, 241, 0.4);"></div>
+        <div class="w-4 h-4 rounded-sm" style="background-color: rgba(99, 102, 241, 0.6);"></div>
+        <div class="w-4 h-4 rounded-sm" style="background-color: rgba(99, 102, 241, 0.85);"></div>
+        <span class="text-xs text-gray-400 dark:text-gray-500 ml-1">More</span>
+    </div>
+</div>

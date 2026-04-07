@@ -1,0 +1,62 @@
+{% include "analytics/partials/_drilldown_modal.html" with drilldown_title="Views Breakdown" %}
+<script>
+(function() {
+    var content = document.getElementById('drilldown-content');
+    if (!content) return;
+    content.innerHTML = '' +
+    '<div class="space-y-6">' +
+        '<!-- By Country -->' +
+        '<div>' +
+            '<h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3 uppercase tracking-wider">By Country</h3>' +
+            '<div class="space-y-2">' +
+                '{% for item in country_breakdown %}' +
+                '<div class="flex items-center justify-between py-1.5">' +
+                    '<span class="text-sm text-gray-700 dark:text-gray-300">{{ item.country|default:"Unknown" }}</span>' +
+                    '<div class="flex items-center space-x-3">' +
+                        '<div class="w-20 bg-gray-100 dark:bg-gray-700 rounded-full h-1.5">' +
+                            '<div class="bg-brand-500 h-1.5 rounded-full" style="width: {% widthratio item.count total_views 100 %}%"></div>' +
+                        '</div>' +
+                        '<span class="text-sm font-medium text-gray-900 dark:text-gray-100 w-10 text-right">{{ item.count }}</span>' +
+                    '</div>' +
+                '</div>' +
+                '{% empty %}' +
+                '<p class="text-sm text-gray-400 py-2">No country data</p>' +
+                '{% endfor %}' +
+            '</div>' +
+        '</div>' +
+        '<!-- By Device -->' +
+        '<div>' +
+            '<h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3 uppercase tracking-wider">By Device</h3>' +
+            '<div class="space-y-2">' +
+                '{% for item in device_breakdown %}' +
+                '<div class="flex items-center justify-between py-1.5">' +
+                    '<span class="text-sm text-gray-700 dark:text-gray-300 capitalize">{{ item.device_type }}</span>' +
+                    '<div class="flex items-center space-x-3">' +
+                        '<div class="w-20 bg-gray-100 dark:bg-gray-700 rounded-full h-1.5">' +
+                            '<div class="bg-indigo-500 h-1.5 rounded-full" style="width: {% widthratio item.count total_views 100 %}%"></div>' +
+                        '</div>' +
+                        '<span class="text-sm font-medium text-gray-900 dark:text-gray-100 w-10 text-right">{{ item.count }}</span>' +
+                    '</div>' +
+                '</div>' +
+                '{% empty %}' +
+                '<p class="text-sm text-gray-400 py-2">No device data</p>' +
+                '{% endfor %}' +
+            '</div>' +
+        '</div>' +
+        '<!-- By Referrer -->' +
+        '<div>' +
+            '<h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3 uppercase tracking-wider">By Referrer</h3>' +
+            '<div class="space-y-2">' +
+                '{% for item in referrer_breakdown %}' +
+                '<div class="flex items-center justify-between py-1.5">' +
+                    '<span class="text-sm text-gray-700 dark:text-gray-300 truncate mr-2">{{ item.referrer|default:"Direct" }}</span>' +
+                    '<span class="text-sm font-medium text-gray-900 dark:text-gray-100 flex-shrink-0">{{ item.count }}</span>' +
+                '</div>' +
+                '{% empty %}' +
+                '<p class="text-sm text-gray-400 py-2">No referrer data</p>' +
+                '{% endfor %}' +
+            '</div>' +
+        '</div>' +
+    '</div>';
+})();
+</script>

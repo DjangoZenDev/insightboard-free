@@ -1,0 +1,46 @@
+{% include "analytics/partials/_drilldown_modal.html" with drilldown_title="Device Breakdown" %}
+<script>
+(function() {
+    var content = document.getElementById('drilldown-content');
+    if (!content) return;
+    content.innerHTML = '' +
+    '<div class="space-y-6">' +
+        '{% for device in device_details %}' +
+        '<div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">' +
+            '<div class="flex items-center justify-between mb-3">' +
+                '<div class="flex items-center space-x-2">' +
+                    '{% if device.device_type == "desktop" %}' +
+                    '<svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>' +
+                    '</svg>' +
+                    '{% elif device.device_type == "mobile" %}' +
+                    '<svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>' +
+                    '</svg>' +
+                    '{% else %}' +
+                    '<svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>' +
+                    '</svg>' +
+                    '{% endif %}' +
+                    '<h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 capitalize">{{ device.device_type }}</h4>' +
+                '</div>' +
+                '<span class="text-sm font-bold text-brand-600 dark:text-brand-400">{{ device.count }} views</span>' +
+            '</div>' +
+            '<!-- Top pages for this device -->' +
+            '<div class="space-y-1.5">' +
+                '{% for page in device.top_pages %}' +
+                '<div class="flex items-center justify-between py-1">' +
+                    '<span class="text-xs text-gray-600 dark:text-gray-400 truncate mr-2">{{ page.url }}</span>' +
+                    '<span class="text-xs font-medium text-gray-900 dark:text-gray-100 flex-shrink-0">{{ page.count }}</span>' +
+                '</div>' +
+                '{% empty %}' +
+                '<p class="text-xs text-gray-400 py-1">No page data for this device</p>' +
+                '{% endfor %}' +
+            '</div>' +
+        '</div>' +
+        '{% empty %}' +
+        '<p class="text-sm text-gray-400 py-4 text-center">No device data available</p>' +
+        '{% endfor %}' +
+    '</div>';
+})();
+</script>

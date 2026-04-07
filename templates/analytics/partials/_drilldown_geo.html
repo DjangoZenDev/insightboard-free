@@ -1,0 +1,27 @@
+{% include "analytics/partials/_drilldown_modal.html" with drilldown_title="Geographic Breakdown" %}
+<script>
+(function() {
+    var content = document.getElementById('drilldown-content');
+    if (!content) return;
+    content.innerHTML = '' +
+    '<div class="space-y-4">' +
+        '<p class="text-sm text-gray-500 dark:text-gray-400">{{ total_views|default:"0" }} total views from {{ country_full_list|length|default:"0" }} countries</p>' +
+        '<div class="space-y-2">' +
+            '{% for item in country_full_list %}' +
+            '<div class="flex items-center space-x-3 py-2">' +
+                '<span class="text-sm text-gray-700 dark:text-gray-300 w-32 truncate">{{ item.country|default:"Unknown" }}</span>' +
+                '<div class="flex-1">' +
+                    '<div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2">' +
+                        '<div class="bg-brand-500 h-2 rounded-full transition-all" style="width: {% widthratio item.count max_country_count 100 %}%"></div>' +
+                    '</div>' +
+                '</div>' +
+                '<span class="text-sm font-medium text-gray-900 dark:text-gray-100 w-14 text-right">{{ item.count }}</span>' +
+                '<span class="text-xs text-gray-400 dark:text-gray-500 w-12 text-right">{{ item.percentage }}%</span>' +
+            '</div>' +
+            '{% empty %}' +
+            '<p class="text-sm text-gray-400 py-4 text-center">No geographic data available</p>' +
+            '{% endfor %}' +
+        '</div>' +
+    '</div>';
+})();
+</script>
