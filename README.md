@@ -1,5 +1,7 @@
 # InsightBoard Free
 
+![insightboard-free](docs/screenshots/hero.png)
+
 **User-Facing Analytics Dashboard — Free Edition**
 *By DjangoZen - https://djangozen.com*
 
